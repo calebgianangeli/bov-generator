@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOV Generator — Settings</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Settings</h1>
+      <a href="/">Back to Generator</a>
+    </div>
+
+    <!-- Auto-Templatize -->
+    <div class="section" style="margin-bottom: 1.5rem;">
+      <h2>Quick Setup</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Paste a link to an existing BOV presentation and we'll automatically detect where placeholders should go, create a template copy, and configure everything for you.
+      </p>
+      <div class="form-group">
+        <label for="templatize-url">Google Slides URL</label>
+        <input type="text" id="templatize-url" placeholder="https://docs.google.com/presentation/d/...">
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <button class="btn btn-primary btn-sm" id="templatize-btn">Auto-Templatize</button>
+        <span id="templatize-status" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+      </div>
+    </div>
+
+    <div id="templates-list"></div>
+
+    <button class="btn btn-secondary" id="add-template-btn" style="margin-bottom: 1.5rem;">
+      + Add Template Manually
+    </button>
+
+    <!-- Edit Panel (hidden by default) -->
+    <div id="edit-panel" style="display: none;"></div>
+
+    <!-- Save -->
+    <button class="btn btn-primary" id="save-btn">Save Settings</button>
+    <div class="result" id="save-result"></div>
+  </div>
+
+  <script src="/js/settings.js"></script>
+</body>
+</html>

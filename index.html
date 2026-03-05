@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOV Generator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>BOV Generator</h1>
+      <a href="/settings.html">Settings</a>
+    </div>
+
+    <form id="bov-form">
+      <!-- Template Selector -->
+      <div class="section">
+        <h2>Template</h2>
+        <div class="form-group">
+          <label for="template-select">Presentation Template</label>
+          <select id="template-select">
+            <option value="">Loading templates...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Property Details (dynamically generated) -->
+      <div class="section" id="property-section">
+        <h2>Property Details</h2>
+        <div id="property-fields">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Select a template to load fields.</p>
+        </div>
+      </div>
+
+      <!-- Data Sources -->
+      <div class="section">
+        <h2>Data Sources</h2>
+        <div class="form-group">
+          <label for="drive-url">Google Drive Folder URL <span class="required">*</span></label>
+          <input type="url" id="drive-url" placeholder="https://drive.google.com/drive/folders/..." required>
+        </div>
+        <div class="form-group" style="margin-top: -0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="parse-costar-btn">
+            Auto-fill from CoStar Screenshots
+          </button>
+          <span id="costar-status" style="font-size: 0.8rem; color: var(--text-muted); margin-left: 0.5rem;"></span>
+        </div>
+        <div class="form-group">
+          <label for="sheet-url">Google Sheet URL (comps data)</label>
+          <input type="url" id="sheet-url" placeholder="https://docs.google.com/spreadsheets/d/...">
+        </div>
+      </div>
+
+      <!-- Optional Sections -->
+      <div class="section" id="sections-section">
+        <h2>Sections to Include</h2>
+        <div class="checkbox-group" id="section-toggles">
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Select a template to load options.</p>
+        </div>
+      </div>
+
+      <!-- Price Recommendation (shown conditionally) -->
+      <div class="section" id="recommendation-section" style="display: none;">
+        <h2>Price Recommendation</h2>
+        <div class="form-group">
+          <label for="recommended-price">Recommended Price / Value</label>
+          <input type="text" id="recommended-price" placeholder="e.g. $2,500,000">
+        </div>
+        <div class="form-group">
+          <label for="recommendation-rationale">Rationale</label>
+          <textarea id="recommendation-rationale" placeholder="Explain the basis for your recommendation..."></textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary" id="submit-btn">
+        Generate BOV
+      </button>
+    </form>
+
+    <!-- Result -->
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
